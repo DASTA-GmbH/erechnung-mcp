@@ -6,9 +6,18 @@
 
 [English](README.md) · [Beispieldaten](examples/) · [Prozessanalyse und Automatisierung](https://www.dasta-gmbh.de/automatisierung/) · [Apache 2.0](LICENSE)
 
+Im [kostenlosen E-Rechnung-Viewer](https://www.dasta-gmbh.de/wissen/e-rechnung-viewer/) können Sie eine Beispielrechnung oder eine eigene Datei direkt im Browser öffnen. Die Rechnung bleibt auf Ihrem Gerät. Für die Prüfung mit KoSIT und den Bestellabgleich nutzen Sie den folgenden Server.
+
 ## Fertiges Docker-Image
 
-Das [GitHub-Release](https://github.com/DASTA-GmbH/erechnung-mcp/releases/tag/v0.1.0) enthält ein Docker-Image für Linux AMD64, Prüfsummen und ein MCPB-Paket für Desktop-Clients. Laden Sie das Image mit `docker load -i erechnung-mcp-0.1.0-linux-amd64.tar.gz`, bevor Sie das MCPB-Paket öffnen. Der Build-Schritt unten entfällt dann. Für die Beispiele entpacken Sie zusätzlich das Quellcode-ZIP des Releases.
+Der [Eintrag in der MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.DASTA-GmbH%2Ferechnung-mcp/versions/latest) verweist auf das Desktop-Paket (MCPB). Installieren Sie Docker und laden Sie einmalig das Image für Linux AMD64, bevor Sie das Paket öffnen. Der zweite Befehl vergibt den lokalen Namen, den das Paket und Docker Compose verwenden.
+
+```sh
+docker pull ghcr.io/dasta-gmbh/erechnung-mcp:0.1.0
+docker tag ghcr.io/dasta-gmbh/erechnung-mcp:0.1.0 dasta-erechnung-mcp:0.1.0
+```
+
+Für eine Offline-Installation laden Sie das Image-Archiv und die Prüfsummen aus dem [GitHub-Release](https://github.com/DASTA-GmbH/erechnung-mcp/releases/tag/v0.1.0) herunter und führen `docker load -i erechnung-mcp-0.1.0-linux-amd64.tar.gz` aus. Bei beiden Varianten entfällt der Build-Schritt unten. Für die Beispiele entpacken Sie zusätzlich das Quellcode-ZIP.
 
 ## In wenigen Minuten ausprobieren
 
