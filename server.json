@@ -1,0 +1,15 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.DASTA-GmbH/erechnung-mcp",
+  "title": "DASTA E-Rechnung",
+  "description": "Validate XRechnung and ZUGFeRD XML and match orders locally. Requires the release Docker image.",
+  "version": "0.1.0",
+  "repository": {"url": "https://github.com/DASTA-GmbH/erechnung-mcp", "source": "github"},
+  "websiteUrl": "https://www.dasta-gmbh.de/",
+  "packages": [{
+    "registryType": "mcpb",
+    "identifier": "https://github.com/DASTA-GmbH/erechnung-mcp/releases/download/v0.1.0/erechnung-mcp.mcpb",
+    "fileSha256": "33856e104bdbf7626e9e16482f9f7b3439d8c6e6042390d9e0e06c79d5e2dc8b",
+    "transport": {"type": "stdio"}
+  }]
+}

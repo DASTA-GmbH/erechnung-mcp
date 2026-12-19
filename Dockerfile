@@ -10,6 +10,7 @@ COPY src ./src
 RUN pip install --no-cache-dir --prefix=/install .
 
 FROM python:3.13-slim
+LABEL io.modelcontextprotocol.server.name="io.github.DASTA-GmbH/erechnung-mcp" org.opencontainers.image.source="https://github.com/DASTA-GmbH/erechnung-mcp" org.opencontainers.image.version="0.1.0" org.opencontainers.image.licenses="Apache-2.0"
 RUN apt-get update && apt-get install -y --no-install-recommends default-jre-headless \
     && rm -rf /var/lib/apt/lists/* && mkdir /inbox
 COPY --from=build /install/ /usr/local/

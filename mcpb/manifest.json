@@ -1,0 +1,27 @@
+{
+  "manifest_version": "0.3",
+  "name": "dasta-erechnung",
+  "display_name": "DASTA E-Rechnung",
+  "version": "0.1.0",
+  "description": "Check XRechnung and ZUGFeRD invoices against purchase orders and receipts. Load the Docker image from the GitHub release before first use.",
+  "author": {"name": "DASTA GmbH", "url": "https://www.dasta-gmbh.de/"},
+  "homepage": "https://github.com/DASTA-GmbH/erechnung-mcp",
+  "license": "Apache-2.0",
+  "user_config": {
+    "inbox": {
+      "type": "directory",
+      "title": "Invoice folder (read only)",
+      "description": "Choose a dedicated local folder of approved invoices and CSV files shared with Docker.",
+      "required": true
+    }
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"],
+      "env": {"DASTA_INBOX": "${user_config.inbox}"}
+    }
+  }
+}

@@ -1,0 +1,86 @@
+name: Release
+on:
+  push:
+    branches: [main]
+    paths: [server.json]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: release-erechnung
+jobs:
+  release:
+    if: github.repository == 'DASTA-GmbH/erechnung-mcp' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify the version, run tests and build
+        run: |
+          set -euo pipefail
+          test "$(jq -r .version server.json)" = "0.1.0"
+          test "$(jq -r .version mcpb/manifest.json)" = "0.1.0"
+          pip install '.[dev]'
+          sh scripts/install-kosit.sh
+          KOSIT_HOME="$PWD/.kosit" pytest -q
+          pip wheel --no-deps . -w dist
+          test -f dist/erechnung_mcp-0.1.0-py3-none-any.whl
+          python scripts/bundle.py
+          echo "$(jq -r '.packages[0].fileSha256' server.json)  erechnung-mcp.mcpb" | sha256sum --check
+          docker build --tag dasta-erechnung-mcp:0.1.0 .
+          docker run --rm -i --network=none --read-only --tmpfs /tmp:mode=1777,noexec,nosuid,size=128m --mount type=bind,source="$PWD/examples",target=/inbox,readonly dasta-erechnung-mcp:0.1.0 validate invoice.xml | jq -e '.status == "accepted"'
+          docker save dasta-erechnung-mcp:0.1.0 | gzip -1 > dist/erechnung-mcp-0.1.0-linux-amd64.tar.gz
+          cp server.json erechnung-mcp.mcpb dist/
+          (cd dist && sha256sum *.whl *.tar.gz *.mcpb server.json > SHA256SUMS)
+      - name: Publish the tested image archive, wheel and MCP bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.1.0 dist/* --target "$GITHUB_SHA" --title "DASTA E-Rechnung MCP 0.1.0" --notes-file docs/RELEASE.md
+  registry:
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify public bundle and publish via GitHub OIDC
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 4 --retry-all-errors --max-time 60 "$(jq -r '.packages[0].identifier' server.json)" -o bundle.mcpb
+          echo "$(jq -r '.packages[0].fileSha256' server.json)  bundle.mcpb" | sha256sum -c -
+          curl -fsSL --retry 3 https://github.com/modelcontextprotocol/registry/releases/download/v1.8.41/mcp-publisher_linux_amd64.tar.gz -o publisher.tar.gz
+          echo '19c312e8ca959461cdcd66dd64439a0cbfba0ba0ad546faf9ab2b69d66955821  publisher.tar.gz' | sha256sum -c -
+          tar xzf publisher.tar.gz mcp-publisher
+          ./mcp-publisher validate server.json
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
+  container:
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Publish the release image on GHCR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release download v0.1.0 -R "$GITHUB_REPOSITORY" -p '*.tar.gz' -p SHA256SUMS
+          grep '  erechnung-mcp-0.1.0-linux-amd64.tar.gz$' SHA256SUMS | sha256sum --check
+          docker load -i erechnung-mcp-0.1.0-linux-amd64.tar.gz
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker tag dasta-erechnung-mcp:0.1.0 ghcr.io/dasta-gmbh/erechnung-mcp:0.1.0
+          docker push ghcr.io/dasta-gmbh/erechnung-mcp:0.1.0

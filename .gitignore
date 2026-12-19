@@ -10,3 +10,5 @@ build/
 .kosit/
 inbox/
 outbox/
+
+/erechnung-mcp.mcpb

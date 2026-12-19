@@ -6,6 +6,10 @@
 
 [Deutsch](README.de.md) · [Test files](examples/) · [Process automation](https://www.dasta-gmbh.de/en/process-automation/) · [Apache 2.0](LICENSE)
 
+## Download the prebuilt image
+
+The [GitHub release](https://github.com/DASTA-GmbH/erechnung-mcp/releases/tag/v0.1.0) includes a Linux AMD64 Docker image, checksums and an MCPB desktop bundle. Load the image with `docker load -i erechnung-mcp-0.1.0-linux-amd64.tar.gz` before opening the bundle. You can then skip the build step below. To run the examples, also download the release source ZIP and extract it.
+
 ## Try the included case
 
 A supplier bills ten seals at €12 each. Purchasing agreed €10 per seal. The warehouse recorded nine seals. The sample invoice passes the formal XML check. The separate comparison flags both differences.

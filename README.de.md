@@ -6,6 +6,10 @@
 
 [English](README.md) · [Beispieldaten](examples/) · [Prozessanalyse und Automatisierung](https://www.dasta-gmbh.de/automatisierung/) · [Apache 2.0](LICENSE)
 
+## Fertiges Docker-Image
+
+Das [GitHub-Release](https://github.com/DASTA-GmbH/erechnung-mcp/releases/tag/v0.1.0) enthält ein Docker-Image für Linux AMD64, Prüfsummen und ein MCPB-Paket für Desktop-Clients. Laden Sie das Image mit `docker load -i erechnung-mcp-0.1.0-linux-amd64.tar.gz`, bevor Sie das MCPB-Paket öffnen. Der Build-Schritt unten entfällt dann. Für die Beispiele entpacken Sie zusätzlich das Quellcode-ZIP des Releases.
+
 ## In wenigen Minuten ausprobieren
 
 Die Einkaufsabteilung hat zehn Dichtringe zu je zehn Euro bestellt. Im Lager sind neun Stück angekommen. Der Lieferant berechnet zehn Stück zu je zwölf Euro.
