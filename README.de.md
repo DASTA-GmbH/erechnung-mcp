@@ -6,6 +6,8 @@
 
 [English](README.md) · [Beispieldaten](examples/) · [Prozessanalyse und Automatisierung](https://www.dasta-gmbh.de/automatisierung/) · [Apache 2.0](LICENSE)
 
+[![DASTA-GmbH/erechnung-mcp MCP server](https://glama.ai/mcp/servers/DASTA-GmbH/erechnung-mcp/badges/score.svg)](https://glama.ai/mcp/servers/DASTA-GmbH/erechnung-mcp)
+
 Im [kostenlosen E-Rechnung-Viewer](https://www.dasta-gmbh.de/wissen/e-rechnung-viewer/) können Sie eine Beispielrechnung oder eine eigene Datei direkt im Browser öffnen. Die Rechnung bleibt auf Ihrem Gerät. Für die Prüfung mit KoSIT und den Bestellabgleich nutzen Sie den folgenden Server.
 
 ## Fertiges Docker-Image

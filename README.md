@@ -6,6 +6,8 @@
 
 [Deutsch](README.de.md) · [Test files](examples/) · [Process automation](https://www.dasta-gmbh.de/en/process-automation/) · [Apache 2.0](LICENSE)
 
+[![DASTA-GmbH/erechnung-mcp MCP server](https://glama.ai/mcp/servers/DASTA-GmbH/erechnung-mcp/badges/score.svg)](https://glama.ai/mcp/servers/DASTA-GmbH/erechnung-mcp)
+
 [Open the free E-Invoice Viewer](https://www.dasta-gmbh.de/en/insights/e-invoice-viewer/) to explore a sample or read your own invoice in the browser without uploading it. Use the server below for KoSIT validation and purchase order matching.
 
 ## Download the prebuilt image
