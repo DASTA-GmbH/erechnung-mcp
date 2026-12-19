@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "erechnung-mcp"
+version = "0.1.0"
+description = "Local German e-invoice checks, KoSIT validation and purchase order matching for MCP"
+requires-python = ">=3.12"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{name = "DASTA GmbH"}]
+keywords = ["xrechnung", "zugferd", "factur-x", "mcp", "invoice"]
+dependencies = ["mcp>=2.4,<3", "defusedxml>=0.7.1,<1", "pypdf>=7.4.2,<8", "openpyxl>=3.1.5,<4"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.12"]
+
+[project.urls]
+Homepage = "https://www.dasta-gmbh.de/"
+Repository = "https://github.com/DASTA-GmbH/erechnung-mcp"
+
+[project.scripts]
+erechnung-mcp = "erechnung_mcp.app:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 108
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B"]

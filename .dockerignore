@@ -1,0 +1,12 @@
+*
+!pyproject.toml
+!README.md
+!README.de.md
+!docs/
+!docs/dasta.svg
+!LICENSE
+!NOTICE
+!src/
+!src/**
+!scripts/
+!scripts/install-kosit.sh

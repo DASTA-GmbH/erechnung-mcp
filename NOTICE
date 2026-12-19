@@ -1,0 +1,6 @@
+erechnung-mcp
+Copyright 2026 DASTA GmbH, Mannheim, Germany
+
+DASTA name and logo are identifiers of DASTA GmbH. No trademark rights are granted.
+The optional KoSIT validator and configuration are separate upstream distributions.
+The Docker build downloads them from their official repositories.

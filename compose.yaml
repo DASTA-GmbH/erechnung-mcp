@@ -1,0 +1,15 @@
+services:
+  erechnung:
+    build: .
+    image: dasta-erechnung-mcp:0.1.0
+    stdin_open: true
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=128m,mode=1777
+    mem_limit: 1g
+    pids_limit: 128
+    volumes:
+      - ${ERECHNUNG_HOST_INBOX:-./examples}:/inbox:ro
