@@ -1,0 +1,52 @@
+[
+  {
+    "scenario": "Price and receipt",
+    "invoice": "DEMO-2026-001",
+    "orderID": "PO-42",
+    "status": "REVIEW",
+    "netDeltaEUR": "30.00",
+    "tasks": [
+      {
+        "team": "Purchasing",
+        "sku": "DR-42",
+        "reason": "unit price (cents)",
+        "reference": 1000,
+        "invoice": 1200,
+        "netDeltaCents": 2000
+      },
+      {
+        "team": "Warehouse",
+        "sku": "DR-42",
+        "reason": "quantity received",
+        "reference": 9,
+        "invoice": 10,
+        "netDeltaCents": 1000
+      }
+    ]
+  },
+  {
+    "scenario": "Price only",
+    "invoice": "DEMO-2026-001",
+    "orderID": "PO-42",
+    "status": "REVIEW",
+    "netDeltaEUR": "20.00",
+    "tasks": [
+      {
+        "team": "Purchasing",
+        "sku": "DR-42",
+        "reason": "unit price (cents)",
+        "reference": 1000,
+        "invoice": 1200,
+        "netDeltaCents": 2000
+      }
+    ]
+  },
+  {
+    "scenario": "Match",
+    "invoice": "DEMO-2026-001",
+    "orderID": "PO-42",
+    "status": "MATCH",
+    "netDeltaEUR": "0.00",
+    "tasks": []
+  }
+]
