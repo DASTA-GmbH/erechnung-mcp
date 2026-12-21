@@ -10,6 +10,8 @@
 
 [Open the free E-Invoice Viewer](https://www.dasta-gmbh.de/en/insights/e-invoice-viewer/) to explore a sample or read your own invoice in the browser without uploading it. Use the server below for KoSIT validation and purchase order matching.
 
+[Compare PDF and XML fields](https://www.dasta-gmbh.de/en/insights/zugferd-comparison/) or reproduce the comparison using [100 synthetic hybrid invoices](benchmarks/consistency-100/). This separate browser tool includes mismatched bank details, dates and amounts.
+
 ## Download the prebuilt image
 
 The [MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.DASTA-GmbH%2Ferechnung-mcp/versions/latest) points to the desktop bundle (MCPB). Before opening it, install Docker and load the Linux AMD64 image once. The second command sets the local name used by the bundle and Docker Compose.

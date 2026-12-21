@@ -1,0 +1,6 @@
+factur-x==7.10
+lxml==6.2.1
+pikepdf==10.18.5
+pillow==13.0.0
+pymupdf==2.3
+reportlab==5.1.3

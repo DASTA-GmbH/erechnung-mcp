@@ -10,6 +10,8 @@
 
 Im [kostenlosen E-Rechnung-Viewer](https://www.dasta-gmbh.de/wissen/e-rechnung-viewer/) können Sie eine Beispielrechnung oder eine eigene Datei direkt im Browser öffnen. Die Rechnung bleibt auf Ihrem Gerät. Für die Prüfung mit KoSIT und den Bestellabgleich nutzen Sie den folgenden Server.
 
+[PDF und XML vergleichen](https://www.dasta-gmbh.de/wissen/zugferd-vergleich/) oder den Test mit [100 synthetischen Hybridrechnungen](benchmarks/consistency-100/) nachvollziehen. Das separate Browserwerkzeug zeigt unter anderem abweichende Bankverbindungen, Fälligkeiten und Beträge.
+
 ## Fertiges Docker-Image
 
 Der [Eintrag in der MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.DASTA-GmbH%2Ferechnung-mcp/versions/latest) verweist auf das Desktop-Paket (MCPB). Installieren Sie Docker und laden Sie einmalig das Image für Linux AMD64, bevor Sie das Paket öffnen. Der zweite Befehl vergibt den lokalen Namen, den das Paket und Docker Compose verwenden.
