@@ -16,10 +16,14 @@ The figures use integer cents. Ten invoiced units at EUR 12 minus nine units rec
 
 **Scope.** The XML comes from the synthetic [example](https://github.com/DASTA-GmbH/erechnung-mcp/tree/main/examples). The order and receipt arrays are snapshots of the example CSV rows with deliberate control variations. Only the demonstrated UBL prefixes and structure, one order, distinct SKUs, simple unit prices, positive integer quantities and EUR are supported. REVIEW and MANUAL require human attention. MATCH checks only selected fields. No formal validation, automatic approval, messages, file watchers or payment. Do not feed untrusted XML or real customer data into this example. Production use requires independent validation, access controls, retention limits, handling of partial deliveries, taxes and exceptions.
 
+[Why the first discrepancy is €30 and how to test the split](https://www.dasta-gmbh.de/en/insights/n8n-invoice-matching/)
+
 ## Deutsch
 
 Die JSON-Datei in einen leeren n8n-Testworkflow importieren und manuell starten. Im letzten Knoten die JSON-Ausgabe öffnen. Der erste Fall ergibt 30 Euro Nettodifferenz, davon 20 Euro wegen des Preises und 10 Euro wegen der Menge. Fall zwei ergibt 20 Euro, Fall drei null. Im Knoten „Three sample cases“ beim ersten Wareneingang die Menge von 9 auf 10 setzen und erneut starten. Jetzt bleibt nur der Preis zu klären. Ändert man zusätzlich den Bestellpreis auf 12.00, entfällt auch diese Abweichung.
 
 Die XML und die aus den CSV-Beispielen übernommenen Werte sind fiktiv. Die Vorlage verarbeitet genau diese UBL-Struktur mit ganzzahligen Mengen, eindeutigen Artikelnummern, einfachen Stückpreisen und Euro. Sie erzeugt Prüflisten. Auch MATCH ist keine Zahlungsfreigabe. Unbekannte oder echte Dateien gehören nicht in diesen Test. Vor einem produktiven Einsatz sind unter anderem eine unabhängige XML-Prüfung, Berechtigungen, Löschfristen und Sonderfälle wie Teillieferungen zu klären.
+
+[Warum die erste Abweichung 30 € beträgt und wie Sie die Aufteilung testen](https://www.dasta-gmbh.de/wissen/n8n-rechnungsabgleich/)
 
 [Rechnung ansehen](https://www.dasta-gmbh.de/wissen/e-rechnung-viewer/) · DASTA GmbH · Apache-2.0
